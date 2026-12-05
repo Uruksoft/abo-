@@ -1,0 +1,152 @@
+:root {
+    --primary: #D8393C;
+    --primary-glow: rgba(216, 57, 60, 0.2);
+    --bg-light: #ffffff;
+    --text-dark: #333333;
+    --shadow-dark: #e6e6e6;
+    --shadow-light: #ffffff;
+}
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Almarai', sans-serif;
+    font-weight: 300; 
+    overflow: hidden;
+    height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.welcome-bg { background-color: var(--primary); color: white; }
+.main-bg { background-color: var(--bg-light); color: var(--text-dark); }
+
+.screen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease-in-out;
+}
+.hidden-screen { opacity: 0; pointer-events: none; z-index: -1; }
+.active-screen { opacity: 1; pointer-events: all; z-index: 10; }
+
+/* شاشة الترحيب */
+.greeting-text {
+    font-size: 5rem;
+    font-weight: 300; 
+    opacity: 0;
+    animation: fadeInOut 3s ease-in-out infinite;
+}
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: scale(0.95); }
+    20% { opacity: 1; transform: scale(1); }
+    80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.05); }
+}
+
+/* ================= تعديل خلفية فيديوهات الريلز لتملأ الشاشة بالكامل ================= */
+.video-background {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; 
+    z-index: 1; 
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 25%; /* توزيع الفيديوهات الأربعة بالتساوي (كل واحد 25% من العرض) */
+    height: 100%;
+    object-fit: cover; /* ملء المساحة بدون تشويه */
+    border-right: 1px solid rgba(255, 255, 255, 0.1); 
+}
+.video-background video:last-child { border-right: none; }
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.65); /* تظليل أسود خفيف لبروز الكتابة */
+    backdrop-filter: blur(3px); 
+    z-index: 2; 
+}
+
+/* الشاشة الرئيسية */
+.home-content {
+    position: relative;
+    z-index: 10; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.home-title {
+    font-size: 3.2rem; 
+    font-weight: 400; 
+    margin-bottom: 50px; text-align: center;
+    color: #ffffff; 
+    text-shadow: 0 4px 10px rgba(0,0,0,0.8); 
+}
+.home-title span { color: var(--primary); font-weight: 400; }
+
+.start-btn {
+    background-color: var(--primary); color: #ffffff; border: none;
+    padding: 15px 50px; font-size: 1.8rem; border-radius: 50px; cursor: pointer;
+    font-family: 'Almarai', sans-serif; 
+    font-weight: 300; 
+    display: flex; align-items: center; gap: 15px;
+    box-shadow: 0 10px 20px rgba(216, 57, 60, 0.4);
+    transition: all 0.3s ease;
+}
+.start-btn:hover { transform: scale(1.05); }
+
+/* شاشة الأقسام */
+.broadcast-title { font-size: 3rem; font-weight: 400; margin-bottom: 50px; text-align: center; }
+.broadcast-title span { color: var(--primary); }
+
+.grid-layout { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 80%; }
+
+.cat-card {
+    background: var(--bg-light); padding: 30px 20px; border-radius: 20px;
+    box-shadow: 8px 8px 15px var(--shadow-dark), -8px -8px 15px var(--shadow-light);
+    cursor: pointer; text-align: center; min-width: 180px;
+    border: 1px solid transparent; transition: all 0.3s ease;
+}
+.cat-card i { font-size: 3.5rem; color: var(--primary); margin-bottom: 15px; }
+.cat-card h3 { font-size: 1.3rem; margin: 0; font-weight: 300; color: var(--text-dark); } 
+.cat-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+
+/* شاشة السؤال والعداد */
+.top-hud { position: absolute; top: 30px; width: 90%; display: flex; justify-content: space-between; align-items: center; }
+.btn-neo {
+    background: var(--bg-light); color: var(--text-dark); border: none; padding: 10px 20px; font-size: 1rem;
+    border-radius: 10px; cursor: pointer; box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+    font-family: 'Almarai', sans-serif; font-weight: 300; transition: 0.2s;
+}
+
+.category-badge {
+    background: var(--primary); color: #fff; padding: 8px 30px;
+    font-size: 1.2rem; font-weight: 400; border-radius: 20px;
+}
+
+.question-display { width: 80%; text-align: center; margin-bottom: 40px; }
+.thin-text { font-size: 2.5rem; font-weight: 300; line-height: 1.5; color: var(--text-dark); } 
+
+.timer-container { width: 120px; height: 120px; position: relative; }
+svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+circle { fill: none; stroke-width: 4; stroke-linecap: round; } 
+.bg { stroke: #f0f0f0; }
+.progress { stroke: var(--primary); stroke-dasharray: 283; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear, stroke 0.3s; }
+.time-text {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 2.5rem; font-weight: 300; color: var(--primary);
+}
+
+.answer-display {
+    font-size: 3rem; font-weight: 400; color: #2E7D32; 
+    margin-top: 30px; display: none;
+}
+
+.controls-footer { position: absolute; bottom: 40px; display: flex; gap: 20px; }
+.btn-action {
+    background: var(--primary); color: white; border: none; padding: 15px 40px; font-size: 1.3rem;
+    border-radius: 50px; cursor: pointer; font-family: 'Almarai', sans-serif; font-weight: 300;
+    display: none; transition: transform 0.2s;
+}
+.btn-action:hover { transform: scale(1.05); }

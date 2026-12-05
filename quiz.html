@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مسابقات مطعم أبو عمار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main-bg">
+
+    <!-- 1. الصفحة الرئيسية مع فيديوهاتك الخاصة -->
+    <div id="homeScreen" class="screen active-screen">
+        
+        <div class="video-background">
+            <div class="overlay"></div> 
+            <!-- قراءة فيديوهاتك الخاصة الموجودة في نفس الفولدر -->
+            <video src="reel1.mp4" autoplay loop muted playsinline></video>
+            <video src="reel2.mp4" autoplay loop muted playsinline></video>
+            <video src="reel3.mp4" autoplay loop muted playsinline></video>
+            <video src="reel4.mp4" autoplay loop muted playsinline></video>
+        </div>
+
+        <div class="home-content">
+            <h2 class="home-title">أهلاً بكم في مسابقات <span>أبو عمار</span> اليومية</h2>
+            <button class="start-btn" onclick="startCategories()">
+                <i class="fas fa-play"></i> ابدأ
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. شاشة الأقسام -->
+    <div id="categoriesScreen" class="screen hidden-screen">
+        <h1 class="broadcast-title">اختر قسم <span>المسابقة</span></h1>
+        <div class="grid-layout" id="categoriesGrid"></div>
+    </div>
+
+    <!-- 3. شاشة السؤال والعداد -->
+    <div id="questionScreen" class="screen hidden-screen">
+        <header class="top-hud">
+            <button class="btn-neo" onclick="goBackToHome()"><i class="fas fa-home"></i> الرئيسية</button>
+            <div class="category-badge" id="categoryName">القسم</div>
+            <button class="btn-neo" style="color: var(--primary);"><i class="fas fa-dharmachakra"></i> عجلة الحظ</button>
+        </header>
+
+        <div class="question-display">
+            <h2 id="qText" class="thin-text">جاري التحميل...</h2>
+        </div>
+
+        <div class="timer-container" id="timerBox">
+            <svg viewBox="0 0 100 100">
+                <circle class="bg" cx="50" cy="50" r="45"></circle>
+                <circle class="progress" cx="50" cy="50" r="45" id="timerProgress"></circle>
+            </svg>
+            <div class="time-text" id="timeText">7</div>
+        </div>
+
+        <div class="answer-display" id="aText">الجواب هنا</div>
+
+        <div class="controls-footer">
+            <button class="btn-action" id="nextBtn" onclick="playNext()">السؤال التالي <i class="fas fa-forward"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="Bank.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
